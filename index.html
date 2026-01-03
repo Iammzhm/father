@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بابای من</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2b2b2b, #0f0f0f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 92%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.55);
+  animation: fadeIn 2s ease;
+}
+
+/* اسلایدشو */
+.slider {
+  width: 100%;
+  height: 290px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.slides {
+  display: flex;
+  height: 100%;
+  transition: transform 0.9s ease-in-out;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+  filter: brightness(0.95);
+}
+
+/* متن */
+h1 {
+  text-align: center;
+  font-size: 25px;
+  margin-bottom: 18px;
+  color: #f3d98c;
+}
+
+p {
+  font-size: 15.5px;
+  line-height: 2.15;
+  text-align: center;
+  opacity: 0.95;
+}
+
+p span {
+  display: block;
+  margin-top: 12px;
+}
+
+.signature {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 14.5px;
+  opacity: 0.85;
+}
+
+/* قلب‌ها */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 7s linear infinite;
+  opacity: 0.55;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 0.6; }
+  100% { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- موزیک -->
+<audio id="bgMusic" loop>
+  <source src="Behnam Bani - Setareh Mishi (Guitar Version).mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <!-- اسلایدشو (نامحدود عکس) -->
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+      <img src="photo3.jpg">
+      <img src="photo4.jpg">
+      <img src="photo11.jpg">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
+      <!-- هرچی عکس داری، همین‌طوری ادامه بده -->
+    </div>
+  </div>
+
+  <!-- متن قبلی (بدون تغییر) -->
+  <h1>بابای نازنینم 🤍</h1>
+
+  <p>
+    بعضی قهرمان‌ها  
+    شنل ندارن…  
+    فقط ساکتن،  
+    فقط همیشه هستن.
+    <span>
+    تو همون دستی هستی  
+    که هیچ‌وقت ول نکرد،  
+    حتی وقتی خسته بود،  
+    حتی وقتی حرفی نزد.
+    </span>
+    <span>
+    اگر امروز من آرومم،  
+    اگر هنوز جرأت دارم جلو برم،  
+    به خاطر قلب بزرگیه  
+    که پشت منه…  
+    قلب تو بابا.
+    </span>
+  </p>
+
+  <div class="signature">
+    روزت مبارک بابای من  
+    <br>
+    دوستت داریم، همیشه ❤️
+  </div>
+
+</div>
+
+<script>
+/* اسلایدشو نامحدود */
+let index = 0;
+const slides = document.getElementById("slides");
+const total = slides.children.length;
+
+setInterval(() => {
+  index = (index + 1) % total;
+  slides.style.transform = `translateX(-${index * 100}%)`;
+}, 3500);
+
+/* swipe موبایل */
+let startX = 0;
+const slider = document.getElementById("slider");
+
+slider.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+});
+
+slider.addEventListener("touchend", e => {
+  const endX = e.changedTouches[0].clientX;
+  if (endX < startX - 50) index++;
+  if (endX > startX + 50) index--;
+  if (index < 0) index = total - 1;
+  if (index >= total) index = 0;
+  slides.style.transform = `translateX(-${index * 100}%)`;
+});
+
+/* پخش موزیک با اولین لمس */
+const music = document.getElementById("bgMusic");
+document.body.addEventListener("click", () => {
+  music.play();
+}, { once: true });
+
+/* قلب‌های شناور */
+const hearts = ["🤍","✨","🤎"];
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (5 + Math.random() * 4) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 9000);
+}, 1000);
+</script>
+
+</body>
+</html>
